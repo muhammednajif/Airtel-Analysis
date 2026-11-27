@@ -404,7 +404,10 @@ with tab_over:
 
     t3 = validated("T3")
     if t3:
-        card(c2, "test", "T3 test result", f"p = {t3['p_value']:.4f}",
+        pval = t3["p_value"]
+        p_txt = f"p = {pval:.2e}" if pval < 0.0001 else f"p = {pval:.4f}"
+        stat_txt = f" (t = {t3['value']:.2f})" if t3.get("value") is not None else ""
+        card(c2, "test", "T3 test result", f"{p_txt}{stat_txt}",
              f"Direction: {t3['direction']}. Association, not proof of cause. A p-value is not effect size.", fixed=True)
     else:
         card(c2, "test", "T3 test result", "Not loaded", "Add the validated 'T3' row to validated_results (see README).", fixed=True)

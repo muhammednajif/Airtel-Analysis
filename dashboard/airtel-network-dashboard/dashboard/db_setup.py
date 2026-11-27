@@ -170,6 +170,22 @@ JOIN v_plans_clean p ON p.plan_id = c.current_plan_id
 LEFT JOIN v_usage_customer u ON u.customer_id = c.customer_id
 LEFT JOIN v_revenue_customer r ON r.customer_id = c.customer_id
 LEFT JOIN v_complaint_customer x ON x.customer_id = c.customer_id;
+
+CREATE TABLE validated_results (
+    metric TEXT PRIMARY KEY,
+    value REAL,
+    p_value REAL,
+    direction TEXT,
+    note TEXT
+);
+INSERT INTO validated_results (metric, value, p_value, direction, note)
+VALUES (
+    'T3',
+    19.4496,
+    1.1203435859762342e-83,
+    'B > A, one-tailed',
+    'Welch t-test on May-Jun 2025 per-subscriber mean data_mb (n_A=9,247, n_B=9,201)'
+);
 """
 
 RAW_TABLES = ("circles", "plans", "customers", "usage_daily", "recharges", "complaints")
