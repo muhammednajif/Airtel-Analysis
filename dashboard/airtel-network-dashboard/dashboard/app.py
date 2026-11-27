@@ -5,6 +5,7 @@ SQL results to Plotly; no metric is calculated in Pandas.
 Database: data/network.db (not committed, see README).
 """
 import sqlite3
+import sys
 import textwrap
 from pathlib import Path
 
@@ -12,6 +13,11 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+_HERE = str(Path(__file__).resolve().parent)
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+from db_setup import ensure_database
 from drag import inject_draggable_mascots
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -106,6 +112,13 @@ def one(sql: str, params: tuple = ()):
     df = q(sql, params)
     return None if df.empty else df.iloc[0].to_dict()
 
+
+@st.cache_resource(show_spinner="Preparing analytics database...")
+def _get_db_path(default_path: str) -> str:
+    return str(ensure_database(Path(default_path)))
+
+
+DB_PATH = Path(_get_db_path(str(DB_PATH)))
 
 if not DB_PATH.exists():
     st.error("Database not found at data/network.db. Follow the setup steps in the README.")
